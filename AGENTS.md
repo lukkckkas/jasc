@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The landing page is one route (`src/routes/index.tsx`) composed from section components in `src/components/site/`; shared contact facts live in `site-info.ts`. Why: one place to change address, hours and links.
+- Every WhatsApp link is built with `whatsappLink()` from `src/lib/whatsapp.ts`, and the quote form text with `buildQuoteMessage()` (covered by `src/test/whatsapp.test.ts`). Why: the number and message format must never drift between buttons.
+- The quote form has no backend: it only opens WhatsApp with a ready message. Why: the owner chose WhatsApp as the single destination for leads.
+- Colors, gradients and fonts are tokens in `src/styles.css`; components use the token classes, never hex values. Why: the brand palette (navy, mist, WhatsApp green) stays consistent.
+- Photos and videos are CDN pointers in `src/assets/*.asset.json`; work videos use `preload="none"` and play only while on screen. Why: keeps the page light on mobile data.
