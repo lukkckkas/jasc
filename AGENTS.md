@@ -37,3 +37,4 @@ use the editor.
 - Colors, gradients and fonts are tokens in `src/styles.css`; components use the token classes, never hex values. Why: the brand palette (navy, mist, WhatsApp green) stays consistent.
 - Photos and videos are CDN pointers in `src/assets/*.asset.json`; work videos live in the revolving door (`revolving-door.tsx`) with `preload="none"`, and only the front pane plays, while on screen. Why: keeps the page light on mobile data.
 - The revolving door advances when the front video ends; it keeps a visible pause button and starts stopped under reduced motion. Why: auto-advancing content must be stoppable.
+- Every route declares staticData.sitemap; the router-derived helper in src/lib/sitemap.ts feeds /sitemap.xml using the public domain, without guessed lastmod dates. Why: public pages stay discoverable without exposing non-page routes.

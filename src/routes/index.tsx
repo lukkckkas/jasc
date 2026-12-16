@@ -43,6 +43,7 @@ const BUSINESS_JSON_LD = JSON.stringify({
 // The hero photo is served from a relative address, so no og:image is set here:
 // hosting supplies the link preview image.
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: TITLE },
