@@ -467,3 +467,85 @@
     inset 0 1px 0 oklch(1 0 0 / 0.3),
     inset 0 -2px 4px oklch(0 0 0 / 0.18);
 }
+
+/*
+ * Revolving glass door: the work videos are the panes of a door that turns on
+ * its vertical axis. --door-turn is the rotation of the whole door and
+ * --pane-angle the position of each pane around the axis.
+ */
+.door-stage {
+  --door-w: min(68vw, 380px);
+  --door-r: calc(var(--door-w) * 0.62);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 28px 0 44px;
+  perspective: 1400px;
+  perspective-origin: 50% 42%;
+  overflow: hidden;
+}
+
+.door-ring {
+  position: relative;
+  width: var(--door-w);
+  aspect-ratio: 4 / 5;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--door-r) * -1)) rotateY(var(--door-turn));
+  transition: transform 1200ms cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+.door-pane {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--navy-deep);
+  border: 5px solid var(--edge);
+  outline: 1px solid oklch(1 0 0 / 0.5);
+  outline-offset: -6px;
+  box-shadow:
+    0 0 0 1px var(--input),
+    0 30px 40px -18px oklch(0.2372 0.0543 260.69 / 0.55);
+  transform: rotateY(var(--pane-angle)) translateZ(var(--door-r));
+  transition: filter 900ms ease;
+  filter: brightness(0.55) saturate(0.7);
+}
+
+.door-pane[data-front="true"] {
+  filter: none;
+}
+
+/* Reflection on the glass. */
+.door-pane::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    oklch(1 0 0 / 0.28) 0%,
+    oklch(1 0 0 / 0.06) 22%,
+    oklch(1 0 0 / 0) 40%,
+    oklch(1 0 0 / 0) 68%,
+    oklch(1 0 0 / 0.12) 100%
+  );
+}
+
+/* Shadow the door casts on the floor. */
+.door-floor {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  width: calc(var(--door-w) * 1.5);
+  height: 26px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, oklch(0.2372 0.0543 260.69 / 0.32), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door-ring,
+  .door-pane {
+    transition: none;
+  }
+}
