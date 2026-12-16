@@ -8,6 +8,7 @@ import pergoladoPoster from "@/assets/obra-pergolado-poster.jpg.asset.json";
 import pergoladoVideo from "@/assets/obra-pergolado.mp4.asset.json";
 import { cn } from "@/lib/utils";
 
+import { InstagramIcon } from "./icons";
 import { SectionHeading } from "./section-heading";
 import { EXTERNAL, INSTAGRAM_URL } from "./site-info";
 
@@ -109,9 +110,13 @@ export function Works() {
         <a
           href={INSTAGRAM_URL}
           {...EXTERNAL}
-          className="inline-flex min-h-11 items-center self-start text-base leading-none font-semibold text-primary underline underline-offset-4 hover:text-navy-deep"
+          className="btn-3d inline-flex min-h-14 items-center gap-3 self-start rounded-xl py-2 pr-6 pl-2.5 text-base leading-tight font-semibold"
         >
-          Ver mais trabalhos no Instagram →
+          <span className="btn-3d-icon flex size-10 shrink-0 items-center justify-center rounded-lg">
+            <InstagramIcon className="size-6" />
+          </span>
+          Ver mais trabalhos no Instagram
+          <span aria-hidden="true">→</span>
         </a>
       </div>
     </section>

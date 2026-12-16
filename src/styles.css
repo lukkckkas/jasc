@@ -418,3 +418,52 @@
     transform: none;
   }
 }
+
+/* Raised navy button with a solid lower edge; it sinks when pressed. */
+@utility btn-3d {
+  background: var(--gradient-navy);
+  color: var(--card);
+  border: 1px solid oklch(1 0 0 / 0.16);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.28),
+    0 6px 0 var(--navy-ink),
+    0 18px 24px -10px oklch(0.28 0.0681 260.34 / 0.55);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    filter 180ms ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.28),
+      0 8px 0 var(--navy-ink),
+      0 24px 28px -10px oklch(0.28 0.0681 260.34 / 0.6);
+  }
+
+  &:active {
+    transform: translateY(4px);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.28),
+      0 2px 0 var(--navy-ink),
+      0 8px 12px -8px oklch(0.28 0.0681 260.34 / 0.55);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover,
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+/* Glossy raised tile that holds the icon inside a btn-3d. */
+@utility btn-3d-icon {
+  background: oklch(1 0 0 / 0.14);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.3),
+    inset 0 -2px 4px oklch(0 0 0 / 0.18);
+}
