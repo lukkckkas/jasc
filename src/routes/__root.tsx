@@ -85,6 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "JASC Alumínio e Vidros" },
       { name: "description", content: "Esquadrias de alumínio e vidros sob medida em Nova Iguaçu, RJ." },
       { name: "author", content: "JASC Alumínio e Vidros" },
+      { name: "google-site-verification", content: "jZNfIkmgsHEzmC5_9FARq7zOG-bCc0fpOr1ftCkYBBU" },
       { property: "og:title", content: "JASC Alumínio e Vidros" },
       { property: "og:description", content: "Esquadrias de alumínio e vidros sob medida em Nova Iguaçu, RJ." },
       { property: "og:type", content: "website" },
