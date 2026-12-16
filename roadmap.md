@@ -1,3 +1,3 @@
 # Pendências
 
-- [ ] Concluir Google Search Console após a publicação já solicitada: a confirmação META está em `src/routes/__root.tsx`, mas ainda não apareceu no HTML público de `https://jascvidros.com.br/`. Reutilizar o token existente e a conexão vinculada; não solicitar outra publicação enquanto esta estiver em andamento. Quando a tag estiver pública, verificar propriedade, adicionar site, listar propriedades novamente, enviar o sitemap existente e consultar indexação e desempenho.
+Nenhuma pendência de configuração. A propriedade de `https://jascvidros.com.br/` foi confirmada com o código existente, cadastrada no Google Search Console e recebeu o sitemap, processado sem erros ou avisos em 16/12/2026. A consulta da página inicial retornou “O Google não reconhece o URL”; não há dados de desempenho para 18/11 a 15/12/2026. A indexação depende do Google; esta consulta não solicitou indexação nem nova visita.
